@@ -131,13 +131,15 @@ export default function Hero({ lang }: { lang: Lang }) {
                 90<span className="pct">+</span>
               </div>
               <div className="stat__l">
-                {lang === "en" ? "lighthouse avg" : "điểm lighthouse"}
+                {lang === "en" ? "lighthouse" : "điểm lighthouse"}
               </div>
             </div>
             <div className="stat">
-              <div className="stat__n">4</div>
+              <div className="stat__n">
+                1M<span className="pct">+</span>
+              </div>
               <div className="stat__l">
-                {lang === "en" ? "frontend roles" : "vị trí frontend"}
+                {lang === "en" ? "T4 downloads" : "lượt tải T4"}
               </div>
             </div>
           </div>

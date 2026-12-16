@@ -1,6 +1,6 @@
 # kiendt.dev
 
-Personal portfolio for Kien Duong — Senior Frontend Engineer. Terminal/developer-themed, single-page, bilingual (EN/VI), built with Next.js and statically exported to Cloudflare Pages.
+Personal portfolio for Kien Duong — Senior Full-Stack Engineer. Terminal/developer-themed, single-page, bilingual (EN/VI), built with Next.js and statically exported to Cloudflare Pages.
 
 **Live:** [kiendt.dev](https://kiendt.dev)
 

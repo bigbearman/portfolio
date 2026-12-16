@@ -25,6 +25,7 @@ export default function Projects({ lang }: { lang: Lang }) {
         <div className="proj-grid">
           {content.projects.map((p, i) => {
             const inProgress = p.status === "in-progress";
+            const isMaintaining = p.status === "maintain";
             const hasShots = !!p.screenshots && p.screenshots.length > 0;
             const hasCaseStudy = !!p.scope || !!p.impact;
             return (
@@ -58,9 +59,13 @@ export default function Projects({ lang }: { lang: Lang }) {
                       ? lang === "en"
                         ? `in progress · ${p.year}`
                         : `đang triển khai · ${p.year}`
-                      : lang === "en"
-                        ? "shipped"
-                        : "đã ra mắt"}
+                      : isMaintaining
+                        ? lang === "en"
+                          ? `maintenance · ${p.year}`
+                          : `bảo trì · ${p.year}`
+                        : lang === "en"
+                          ? "shipped"
+                          : "đã ra mắt"}
                   </div>
                   <h3 className="proj__title">
                     {p.url ? (
