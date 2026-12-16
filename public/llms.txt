@@ -1,12 +1,12 @@
 # Kien Duong
 
-> Senior Frontend Engineer (10+ years), based in Hanoi, Vietnam (GMT+7).
-> React, Next.js, TypeScript. Currently building an AI chatbot platform for
-> healthcare (React + Laravel + pgvector) and experimenting with autonomous
-> AI agent systems for dev workflow automation.
+> Senior Full-Stack Engineer (10+ years), based in Hanoi, Vietnam (GMT+7).
+> React, Next.js, TypeScript, AI systems (RAG, LLM agents). Built a healthcare
+> RAG chatbot (React + Laravel + pgvector) and a five-agent dev pipeline on the
+> Claude API.
 
-Open to senior frontend roles, remote-first or hybrid, and freelance /
-contract work.
+Open to senior full-stack and AI product roles, remote-first or hybrid, and
+freelance / contract work.
 
 ## Pages
 

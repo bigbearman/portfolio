@@ -83,7 +83,7 @@ interface ProjectScreenshot {
 }
 
 interface Project {
-  status?: "in-progress";
+  status?: "in-progress" | "maintain";
   name: string;
   url?: string;
   stack: string[];
@@ -143,8 +143,8 @@ export interface PortfolioContent {
 export const content: PortfolioContent = {
   meta: {
     name: "Kien Duong",
-    titleEn: "Senior Frontend Engineer",
-    titleVi: "Kỹ sư Frontend Senior",
+    titleEn: "Senior Full-Stack Engineer",
+    titleVi: "Kỹ sư Full-Stack Senior",
     location: "Hanoi, Vietnam",
     timezone: "GMT+7",
     email: "kienduong.hust@gmail.com",
@@ -180,8 +180,8 @@ export const content: PortfolioContent = {
   hero: {
     en: {
       greet: "Hi there, I'm",
-      role: "Senior Frontend Engineer",
-      sub: "React · Next.js · TypeScript — building production web apps for 10+ years.",
+      role: "Senior Full-Stack Engineer",
+      sub: "React · Next.js · TypeScript · AI systems (RAG, LLM agents) — 10+ years in production web apps.",
       tags: ["available for hire", "remote-first", "freelance / contract"],
       ctaPrimary: "get in touch",
       ctaSecondary: "view work",
@@ -189,8 +189,8 @@ export const content: PortfolioContent = {
     },
     vi: {
       greet: "Xin chào, mình là",
-      role: "Kỹ sư Frontend Senior",
-      sub: "React · Next.js · TypeScript — xây dựng web app production hơn 10 năm.",
+      role: "Kỹ sư Full-Stack Senior",
+      sub: "React · Next.js · TypeScript · hệ thống AI (RAG, LLM agent) — hơn 10 năm với web app production.",
       tags: ["đang tìm cơ hội", "remote-first", "freelance / hợp đồng"],
       ctaPrimary: "liên hệ",
       ctaSecondary: "xem dự án",
@@ -205,18 +205,18 @@ export const content: PortfolioContent = {
         { kind: "h", text: "# About" },
         {
           kind: "p",
-          text: "Senior Frontend Engineer with 10+ years building production web apps. I care about performance, scalable architecture, and the developer experience of the teams I work with.",
+          text: "Full-stack engineer with 10+ years in production web apps, now focused on AI products. I work across UI, API and data model, and with DevOps on deployment.",
         },
         {
           kind: "p",
-          text: "Currently shipping an AI chatbot platform for healthcare (React + Laravel + pgvector) and running experiments with autonomous AI agent teams for dev workflow automation.",
+          text: "Built a healthcare RAG chatbot (React, Laravel, PostgreSQL/pgvector) that answers from a curated knowledge base with citations and a relevance threshold. On my own time, built a five-agent pipeline on the Claude API that takes Jira tickets through analysis, fix, test and review, with human approval at key steps.",
         },
         {
           kind: "p",
-          text: "I've led small frontend teams, run code reviews and technical interviews, and shipped products end-to-end on my own. I write code that other people can pick up six months later without cursing me.",
+          text: "Before that: 3+ years on real-time Web3 trading frontends, where a duplicate order or a stale price costs real money, and leading T4 Framework at JoomlArt (1M+ downloads).",
         },
         { kind: "h", text: "## Currently open to" },
-        { kind: "li", text: "Senior Frontend roles at product companies" },
+        { kind: "li", text: "Senior Full-Stack / AI product engineering roles" },
         { kind: "li", text: "Remote-first or hybrid (based in Hanoi, GMT+7)" },
         { kind: "li", text: "Freelance and short-term contract work" },
       ],
@@ -227,18 +227,18 @@ export const content: PortfolioContent = {
         { kind: "h", text: "# Giới thiệu" },
         {
           kind: "p",
-          text: "Kỹ sư Frontend Senior với hơn 10 năm xây dựng web app production. Mình quan tâm đến hiệu năng, kiến trúc có khả năng mở rộng và trải nghiệm của lập trình viên trong team.",
+          text: "Kỹ sư full-stack với hơn 10 năm làm web app production, hiện tập trung vào sản phẩm AI. Mình làm xuyên suốt từ UI, API đến data model, và phối hợp với DevOps khi deploy.",
         },
         {
           kind: "p",
-          text: "Hiện đang phát triển nền tảng chatbot AI cho lĩnh vực y tế (React + Laravel + pgvector) và thử nghiệm hệ thống AI agent tự động cho workflow dev.",
+          text: "Đã xây chatbot RAG cho lĩnh vực y tế (React, Laravel, PostgreSQL/pgvector), trả lời từ knowledge base được tuyển chọn, có trích dẫn nguồn và ngưỡng relevance. Dự án cá nhân: pipeline 5 agent trên Claude API xử lý ticket Jira qua phân tích, fix, test và review, con người duyệt ở các bước quan trọng.",
         },
         {
           kind: "p",
-          text: "Mình đã dẫn dắt team frontend nhỏ, review code, phỏng vấn kỹ thuật và ship sản phẩm end-to-end một mình. Code mình viết để team đọc lại sau 6 tháng vẫn hiểu được, không cần chửi mình.",
+          text: "Trước đó: hơn 3 năm làm frontend giao dịch Web3 real-time, nơi một lệnh trùng hay một mức giá cũ là mất tiền thật, và lead T4 Framework tại JoomlArt (1M+ lượt tải).",
         },
         { kind: "h", text: "## Đang mở cho" },
-        { kind: "li", text: "Vị trí Senior Frontend tại product company" },
+        { kind: "li", text: "Vị trí Senior Full-Stack / kỹ sư sản phẩm AI" },
         { kind: "li", text: "Remote-first hoặc hybrid (Hà Nội, GMT+7)" },
         { kind: "li", text: "Freelance và hợp đồng ngắn hạn" },
       ],
@@ -248,71 +248,63 @@ export const content: PortfolioContent = {
   skills: {
     groups: [
       {
-        key: "core",
-        label: { en: "core", vi: "lõi" },
+        key: "frontend",
+        label: { en: "frontend", vi: "frontend" },
         items: [
-          "React.js",
-          "Next.js",
+          "React",
+          "Next.js (SSR / ISR)",
           "TypeScript",
           "JavaScript ES2022+",
-          "Vite",
-        ],
-      },
-      {
-        key: "styling",
-        label: { en: "styling", vi: "giao-diện" },
-        items: [
-          "TailwindCSS",
-          "CSS Modules",
-          "SCSS",
-          "Styled Components",
-          "Figma",
+          "React Native",
+          "Tailwind CSS",
+          "Performance",
         ],
       },
       {
         key: "backend",
         label: { en: "backend", vi: "backend" },
-        items: ["Node.js", "NestJS", "Laravel", "Express", "REST", "GraphQL"],
+        items: [
+          "Laravel",
+          "PHP",
+          "Node.js",
+          "Express",
+          "REST",
+          "WebSocket",
+          "SSE",
+          "Python / FastAPI (working knowledge)",
+          "NestJS (personal projects)",
+          "BullMQ (personal projects)",
+        ],
       },
       {
         key: "ai",
-        label: { en: "python · ai", vi: "python · ai" },
+        label: { en: "ai · llm", vi: "ai · llm" },
         items: [
-          "Python",
           "Claude API",
           "Anthropic SDK",
           "OpenAI API",
+          "RAG pipelines",
+          "Hybrid search",
+          "Evaluation",
           "Prompt Engineering",
-          "Agent Systems",
+          "Multi-agent orchestration",
+          "MCP",
         ],
       },
       {
         key: "data",
         label: { en: "data", vi: "dữ-liệu" },
-        items: ["PostgreSQL", "MySQL", "Redis", "pgvector"],
+        items: ["PostgreSQL", "pgvector", "MySQL", "Redis"],
       },
       {
         key: "infra",
         label: { en: "infra · cloud", vi: "hạ-tầng" },
-        items: [
-          "GCP",
-          "AWS",
-          "Vercel",
-          "Docker",
-          "Nginx",
-          "GitHub Actions",
-          "BullMQ",
-        ],
+        items: ["Docker", "GitHub Actions", "Nginx", "GCP", "Vercel"],
       },
       {
         key: "cms",
-        label: { en: "cms · php", vi: "cms · php" },
-        items: ["Joomla CMS", "PHP", "WordPress"],
-      },
-      {
-        key: "lead",
-        label: { en: "leadership", vi: "lãnh-đạo" },
-        items: ["Code Review", "Architecture", "Tech Interviews", "Mentoring"],
+        label: { en: "cms", vi: "cms" },
+        items: ["Joomla", "T3 / T4 Framework", "WordPress"],
       },
     ],
   },
@@ -320,111 +312,159 @@ export const content: PortfolioContent = {
   experience: [
     {
       role: {
-        en: "Senior Frontend Developer",
-        vi: "Senior Frontend Developer",
+        en: "Contract Engineer — Joomla Modernization",
+        vi: "Contract Engineer — Hiện đại hoá Joomla",
       },
-      org: "Lab3",
-      where: "Hanoi",
-      period: { en: "Nov 2022 — Mar 2026", vi: "11/2022 — 3/2026" },
-      duration: { en: "3 yrs 5 mos", vi: "3 năm 5 tháng" },
-      bullets: {
-        en: [
-          "Core frontend engineer across Lab3's Web3 product suite — whales.market (decentralized OTC pre-market trading), Whales Predict, and mention.network — built with React, Next.js, and TypeScript.",
-          "Shipped the memePire mobile app with React Native, delivering a shared codebase and consistent UX across iOS and Android.",
-          "Built reusable UI component libraries and frontend architecture patterns adopted across multiple concurrent products, cutting project setup and onboarding time by ~50%.",
-          "Optimized client-facing apps to Lighthouse scores of 90+ in performance, accessibility, and SEO, reducing average page load time by ~40% vs. baseline.",
-          "Worked in a fast-paced crypto product environment with rapid release cycles, real-time market data, and close collaboration with backend and smart-contract teams.",
-        ],
-        vi: [
-          "Frontend engineer nòng cốt cho bộ sản phẩm Web3 của Lab3 — whales.market (sàn OTC pre-market phi tập trung), Whales Predict và mention.network — xây bằng React, Next.js và TypeScript.",
-          "Ship app mobile memePire với React Native, dùng chung codebase và UX nhất quán trên cả iOS và Android.",
-          "Xây dựng thư viện UI component và pattern kiến trúc frontend tái sử dụng, áp dụng cho nhiều sản phẩm chạy song song, giảm ~50% thời gian setup và onboarding dự án.",
-          "Tối ưu các app client lên điểm Lighthouse 90+ (hiệu năng, a11y, SEO), giảm ~40% thời gian tải trang trung bình so với baseline.",
-          "Làm việc trong môi trường sản phẩm crypto nhịp độ nhanh, chu kỳ release gấp, dữ liệu thị trường real-time, phối hợp chặt với team backend và smart-contract.",
-        ],
-      },
-    },
-    {
-      role: {
-        en: "Full-Stack Developer (Remote, in parallel)",
-        vi: "Full-Stack Developer (Remote, song song)",
-      },
-      org: "HealthImpact",
+      org: "Enterprise Healthcare Client",
       where: "Remote",
-      period: { en: "Jan 2024 — Jun 2026", vi: "1/2024 — 6/2026" },
-      duration: { en: "2 yrs 6 mos", vi: "2 năm 6 tháng" },
+      period: { en: "2026 — Present", vi: "2026 — hiện tại" },
+      duration: { en: "contract", vi: "hợp đồng" },
+      tag: "current",
       bullets: {
         en: [
-          "Architected and shipped an AI-powered healthcare chatbot platform (React + Laravel + pgvector) serving 100–500 active users/month, with semantic search over patient records and clinical trial data.",
-          "Built and maintained the backend REST APIs and third-party integrations powering the platform, with asynchronous processing for embedding generation and data synchronization.",
-          "Owned delivery end-to-end: system design, API development, CI/CD pipeline setup, and deployment on Vercel and GCP — through to production support.",
-          "Maintained production stability and delivery velocity while working asynchronously alongside a full-time role — strong self-management and ownership.",
+          "Migrated 3 legacy production patient-registry sites to Joomla 5 and PHP 8; ported custom components, modules and plugins.",
+          "Fixed regressions found on staging before each release and built scripts that automate the repeatable steps of the upgrade.",
         ],
         vi: [
-          "Kiến trúc và ship nền tảng chatbot AI cho healthcare (React + Laravel + pgvector), phục vụ 100–500 active user/tháng, semantic search trên hồ sơ bệnh nhân và dữ liệu thử nghiệm lâm sàng.",
-          "Xây dựng và bảo trì REST API backend cùng các tích hợp bên thứ ba, xử lý bất đồng bộ cho sinh embedding và đồng bộ dữ liệu.",
-          "Chịu trách nhiệm end-to-end: thiết kế hệ thống, phát triển API, setup CI/CD, deploy trên Vercel và GCP — đến tận production support.",
-          "Giữ ổn định production và tốc độ delivery trong khi làm bất đồng bộ song song với công việc full-time — tinh thần tự quản lý và ownership cao.",
+          "Migrate 3 site patient-registry production cũ lên Joomla 5 và PHP 8; port custom component, module và plugin.",
+          "Fix regression phát hiện trên staging trước mỗi lần release và viết script tự động hoá các bước lặp lại của quá trình nâng cấp.",
         ],
       },
     },
     {
       role: {
-        en: "Project Manager & Frontend Lead",
-        vi: "Project Manager & Frontend Lead",
+        en: "Independent Engineer — AI Projects",
+        vi: "Independent Engineer — Dự án AI",
       },
-      org: "JoomlArt.com",
-      where: "Hanoi",
-      period: { en: "Nov 2021 — Oct 2022", vi: "11/2021 — 10/2022" },
-      duration: { en: "1 yr", vi: "1 năm" },
+      org: "Independent",
+      where: "Hanoi / Remote",
+      period: { en: "Jun 2026 — Present", vi: "6/2026 — hiện tại" },
+      duration: { en: "7 mos", vi: "7 tháng" },
+      tag: "current",
       bullets: {
         en: [
-          "Led frontend direction across 3+ concurrent web projects; set architecture standards and component guidelines adopted by the whole team.",
-          "Ran weekly code reviews — reduced critical bugs in production releases by ~30% over 6 months.",
-          "Collaborated with designers and backend engineers to ship consistent, on-time deliverables.",
-          "Onboarded and mentored 2–3 junior frontend developers via 1-on-1s and internal workshops.",
+          "Built jira-mcp, a personal project: a five-agent pipeline on the Claude API (coordinator, analyzer, coder, tester, reviewer). It reads Jira tickets, asks questions when requirements are unclear, drafts a fix on an isolated branch, runs review, and waits for human approve/deny over Telegram. It halts and alerts on failure.",
+          "Assigned models by task to control cost: Haiku for retrieval and reporting, Sonnet for coding and testing, Opus for coordination. Tested end to end on test repos and tickets.",
+          "Use AI coding agents (Claude Code, Codex, Gemini CLI) daily for code review, test generation and refactoring, with human review before every merge.",
         ],
         vi: [
-          "Dẫn dắt frontend cho 3+ dự án web song song; thiết lập chuẩn kiến trúc và component guideline được cả team áp dụng.",
-          "Tổ chức code review hàng tuần — giảm ~30% bug nghiêm trọng trên production trong 6 tháng.",
-          "Phối hợp với designer và backend để ship sản phẩm nhất quán, đúng tiến độ.",
-          "Onboarding và mentor 2–3 junior frontend qua 1-on-1 và workshop nội bộ.",
+          "Xây jira-mcp (dự án cá nhân): pipeline 5 agent trên Claude API (coordinator, analyzer, coder, tester, reviewer). Đọc ticket Jira, hỏi lại khi yêu cầu chưa rõ, viết fix trên branch riêng, chạy review và chờ người duyệt approve/deny qua Telegram. Dừng và cảnh báo khi lỗi.",
+          "Phân model theo tác vụ để kiểm soát chi phí: Haiku cho truy xuất và báo cáo, Sonnet cho code và test, Opus cho điều phối. Đã test end-to-end trên repo và ticket thử nghiệm.",
+          "Dùng AI coding agent (Claude Code, Codex, Gemini CLI) hằng ngày cho code review, sinh test và refactor, luôn có người review trước khi merge.",
         ],
       },
     },
     {
       role: { en: "Full-Stack Developer", vi: "Full-Stack Developer" },
-      org: "JoomlArt.com",
-      where: "Hanoi",
-      period: { en: "Oct 2018 — Oct 2021", vi: "10/2018 — 10/2021" },
-      duration: { en: "3 yrs 1 mo", vi: "3 năm 1 tháng" },
+      org: "HealthImpact",
+      where: "Remote, concurrent with Lab3",
+      period: { en: "Jan 2024 — Jun 2026", vi: "1/2024 — 6/2026" },
+      duration: { en: "2 yrs 6 mos", vi: "2 năm 6 tháng" },
       bullets: {
         en: [
-          "Designed and built Joomla templates, plugins, modules and custom components serving thousands of end users.",
-          "Migrated key product pages to modern PHP patterns, improving maintainability and reducing load times.",
-          "Integrated REST APIs and third-party services into CMS-driven products.",
+          "Built and shipped to production an AI healthcare chatbot (React + Laravel + PostgreSQL/pgvector).",
+          "Built the RAG pipeline in Laravel: document ingestion, chunking (~800 characters, 200 overlap), OpenAI embeddings, hybrid BM25 + vector search on pgvector with a relevance threshold, and prompt assembly with citations.",
+          "Limited hallucination: queries below the relevance threshold return \"no information available\" without calling the model, answers are restricted to retrieved context and cite their sources.",
+          "Contributed, with a teammate, to the Python (FastAPI) indexing and search service: batched embedding requests, HNSW index on pgvector, Postgres connection pool, hybrid scoring with Reciprocal Rank Fusion.",
+          "Kept a curated Q&A set and re-ran it after every change to chunking, thresholds or model to catch regressions.",
+          "Streamed answers over SSE, with response caching and token-budget controls to keep per-conversation LLM cost predictable.",
         ],
         vi: [
-          "Thiết kế và xây dựng Joomla templates, plugin, module và custom component phục vụ hàng nghìn người dùng.",
-          "Migrate các trang sản phẩm chính sang pattern PHP hiện đại, cải thiện khả năng bảo trì và giảm thời gian tải.",
-          "Tích hợp REST API và third-party service vào sản phẩm CMS.",
+          "Xây và ship lên production chatbot AI cho y tế (React + Laravel + PostgreSQL/pgvector).",
+          "Xây RAG pipeline trong Laravel: nạp tài liệu, chunking (~800 ký tự, overlap 200), OpenAI embedding, hybrid search BM25 + vector trên pgvector với ngưỡng relevance, ghép prompt kèm trích dẫn nguồn.",
+          "Hạn chế hallucination: query dưới ngưỡng relevance trả về \"no information available\" mà không gọi model, câu trả lời chỉ dựa trên context truy xuất được và luôn dẫn nguồn.",
+          "Cùng một đồng nghiệp phát triển service indexing và search bằng Python (FastAPI): batch request embedding, HNSW index trên pgvector, Postgres connection pool, hybrid scoring bằng Reciprocal Rank Fusion.",
+          "Duy trì bộ Q&A chuẩn và chạy lại sau mỗi lần đổi chunking, ngưỡng hoặc model để bắt regression.",
+          "Stream câu trả lời qua SSE, kèm response cache và token budget để chi phí LLM mỗi hội thoại dự đoán được.",
         ],
       },
     },
     {
-      role: { en: "Senior PHP Developer", vi: "Senior PHP Developer" },
+      role: {
+        en: "Senior Frontend Developer",
+        vi: "Senior Frontend Developer",
+      },
+      org: "Lab3",
+      where: "Hanoi (on-site)",
+      period: { en: "Nov 2022 — Mar 2026", vi: "11/2022 — 3/2026" },
+      duration: { en: "3 yrs 5 mos", vi: "3 năm 5 tháng" },
+      bullets: {
+        en: [
+          "Core frontend engineer on a Web3 product suite, including a decentralized OTC trading platform and mention.network, built with React, Next.js and TypeScript.",
+          "Built the trading surfaces: listing, offer and matching flows, escrow and settlement states, with a per-action idempotency key reused on retries so a retry cannot create a duplicate order.",
+          "Real-time order book and price updates over WebSocket: reconnect with backoff, stale-data indicator, optimistic UI, and resync against server state after each reconnect.",
+          "Owned wallet connection and transaction signing: multi-wallet support, chain switching, failure states, and idempotent retry on settlement.",
+          "Shipped the memePire mobile app in React Native, one codebase for iOS and Android.",
+          "Built reusable component libraries shared across concurrent products; improved performance, accessibility and SEO with Next.js SSR / ISR (Lighthouse 90+).",
+        ],
+        vi: [
+          "Frontend engineer nòng cốt cho bộ sản phẩm Web3, gồm sàn giao dịch OTC phi tập trung và mention.network, xây bằng React, Next.js và TypeScript.",
+          "Xây các màn giao dịch: listing, offer và matching, trạng thái escrow và settlement, với idempotency key theo từng action và dùng lại khi retry để không tạo lệnh trùng.",
+          "Order book và giá real-time qua WebSocket: reconnect có backoff, chỉ báo dữ liệu cũ, optimistic UI, và resync với server sau mỗi lần reconnect.",
+          "Phụ trách kết nối ví và ký giao dịch: multi-wallet, đổi chain, xử lý trạng thái lỗi, retry idempotent khi settlement.",
+          "Ship app mobile memePire bằng React Native, một codebase cho iOS và Android.",
+          "Xây thư viện component dùng chung cho nhiều sản phẩm song song; cải thiện hiệu năng, a11y và SEO với Next.js SSR / ISR (Lighthouse 90+).",
+        ],
+      },
+    },
+    {
+      role: { en: "Tech Lead", vi: "Tech Lead" },
+      org: "JoomlArt",
+      where: "Hanoi (on-site)",
+      period: { en: "Mar 2021 — Oct 2022", vi: "3/2021 — 10/2022" },
+      duration: { en: "1 yr 8 mos", vi: "1 năm 8 tháng" },
+      bullets: {
+        en: [
+          "Led the team through the Joomla 3 to Joomla 4 transition; shipped T4 Framework and T4 Page Builder for Joomla 4 with the stable release in August 2021.",
+          "Took T4 Page Builder from early releases to v2.0 (website bundles, content blocks, add-ons, visual drag-and-drop editor); it became JoomlArt's flagship free product.",
+          "Maintained JA Builder and T3 Framework for existing customers. Ran sprint planning, technical scoping, code review and releases.",
+          "Mentored 2 junior developers; both were promoted to mid-level within 8 months.",
+        ],
+        vi: [
+          "Lead team chuyển từ Joomla 3 sang Joomla 4; ship T4 Framework và T4 Page Builder cho Joomla 4 cùng bản stable tháng 8/2021.",
+          "Đưa T4 Page Builder từ các bản đầu lên v2.0 (website bundle, content block, add-on, editor kéo-thả); trở thành sản phẩm miễn phí chủ lực của JoomlArt.",
+          "Bảo trì JA Builder và T3 Framework cho khách hàng hiện hữu. Phụ trách sprint planning, scoping kỹ thuật, code review và release.",
+          "Mentor 2 junior developer; cả hai lên mid-level trong 8 tháng.",
+        ],
+      },
+    },
+    {
+      role: { en: "Senior Web Developer", vi: "Senior Web Developer" },
+      org: "JoomlArt",
+      where: "Hanoi (on-site)",
+      period: { en: "Oct 2018 — Mar 2021", vi: "10/2018 — 3/2021" },
+      duration: { en: "2 yrs 6 mos", vi: "2 năm 6 tháng" },
+      bullets: {
+        en: [
+          "Led development of T4 Framework (1M+ downloads), JoomlArt's next-generation Joomla template framework, from architecture to public release.",
+          "Built the core: drag-and-drop layout builder, theme customization panel and backend admin interface.",
+          "Maintained T3 Framework in parallel: Joomla compatibility updates, bug fixes and support.",
+          "Fixed recurring customer issues in the framework core instead of patching individual templates.",
+        ],
+        vi: [
+          "Lead phát triển T4 Framework (1M+ lượt tải), template framework thế hệ mới của JoomlArt, từ kiến trúc đến public release.",
+          "Xây phần core: layout builder kéo-thả, panel tuỳ biến theme và giao diện admin.",
+          "Bảo trì song song T3 Framework: cập nhật tương thích Joomla, fix bug và support.",
+          "Fix các lỗi khách hàng gặp lặp lại ngay trong core framework thay vì vá từng template.",
+        ],
+      },
+    },
+    {
+      role: { en: "PHP Developer", vi: "PHP Developer" },
       org: "NextG Solutions",
       where: "Hanoi",
       period: { en: "Dec 2014 — Oct 2018", vi: "12/2014 — 10/2018" },
       duration: { en: "3 yrs 11 mos", vi: "3 năm 11 tháng" },
       bullets: {
         en: [
-          "Gathered client requirements, designed technical specs, and implemented full PHP-based web solutions.",
-          "Built and maintained multiple production web systems handling real-time data and user management.",
+          "Backend development on PHP/Joomla projects: custom extensions and API integrations.",
+          "Improved performance with database indexing, query optimization and caching.",
+          "Wrote technical specs from client requirements and reviewed code for the team.",
         ],
         vi: [
-          "Tổng hợp yêu cầu khách hàng, thiết kế tech spec và triển khai giải pháp web full PHP.",
-          "Xây dựng và bảo trì nhiều hệ thống web production xử lý dữ liệu real-time và quản lý người dùng.",
+          "Phát triển backend cho dự án PHP/Joomla: custom extension và tích hợp API.",
+          "Cải thiện hiệu năng bằng index database, tối ưu query và caching.",
+          "Viết tech spec từ yêu cầu khách hàng và review code cho team.",
         ],
       },
     },
@@ -432,34 +472,34 @@ export const content: PortfolioContent = {
 
   projects: [
     {
-      status: "in-progress",
+      status: "maintain",
       name: "HealthImpact.AI — Clinical Trial Matching",
       url: "https://demo.healthimpact.ai/",
-      stack: ["React", "Laravel", "pgvector", "Claude API"],
+      stack: ["React", "Laravel", "PostgreSQL", "pgvector", "OpenAI API"],
       blurb: {
-        en: "AI chatbot platform for cancer patients. Matches users to relevant clinical trials using pgvector semantic search, explains results in plain language, and handles medical document uploads.",
-        vi: "Nền tảng chatbot AI cho bệnh nhân ung thư. Kết hợp pgvector semantic search để ghép người dùng với thử nghiệm lâm sàng phù hợp, giải thích kết quả bằng ngôn ngữ đơn giản.",
+        en: "AI healthcare chatbot that answers from a curated knowledge base with citations. Hybrid BM25 + vector search on pgvector, with a relevance threshold to limit hallucination.",
+        vi: "Chatbot AI cho y tế, trả lời từ knowledge base được tuyển chọn và có trích dẫn nguồn. Hybrid search BM25 + vector trên pgvector, có ngưỡng relevance để hạn chế hallucination.",
       },
       scope: {
         en: [
-          "Built the chat interface and clinical-trial matching flow in React",
-          "Integrated pgvector semantic search and Claude API for plain-language trial explanations",
-          "Owned deployment on Vercel and GCP, plus CI/CD setup",
+          "Built the RAG pipeline in Laravel: ingestion, chunking, OpenAI embeddings, hybrid search and prompt assembly with citations",
+          "Streamed answers to the React frontend over SSE, with response caching and token-budget controls",
+          "Contributed, with a teammate, to the FastAPI indexing and search service (HNSW index, Reciprocal Rank Fusion)",
         ],
         vi: [
-          "Xây dựng giao diện chat và luồng ghép thử nghiệm lâm sàng bằng React",
-          "Tích hợp pgvector semantic search và Claude API để giải thích kết quả bằng ngôn ngữ đơn giản",
-          "Phụ trách deploy trên Vercel và GCP, cùng setup CI/CD",
+          "Xây RAG pipeline trong Laravel: nạp tài liệu, chunking, OpenAI embedding, hybrid search và ghép prompt kèm trích dẫn",
+          "Stream câu trả lời về frontend React qua SSE, kèm response cache và token budget",
+          "Cùng một đồng nghiệp phát triển service indexing và search bằng FastAPI (HNSW index, Reciprocal Rank Fusion)",
         ],
       },
       impact: {
         en: [
-          "Serving 100–500 active users per month",
-          "Matches patients to relevant clinical trials using semantic search over trial data",
+          "Shipped to production",
+          "Queries below the relevance threshold return \"no information available\" without calling the model",
         ],
         vi: [
-          "Phục vụ 100–500 active user mỗi tháng",
-          "Ghép bệnh nhân với thử nghiệm lâm sàng phù hợp bằng semantic search",
+          "Đã ship lên production",
+          "Query dưới ngưỡng relevance trả về \"no information available\" mà không gọi model",
         ],
       },
       screenshots: [
@@ -504,12 +544,12 @@ export const content: PortfolioContent = {
       },
       scope: {
         en: [
-          "Built the live trading dashboard, order book, and market list UI",
-          "Implemented settlement flows and real-time price/volume updates",
+          "Built the trading surfaces: listing, offer and matching flows, escrow and settlement states, with idempotent retries",
+          "Real-time order book and price updates over WebSocket: reconnect with backoff, stale-data indicator, resync with server state",
         ],
         vi: [
-          "Xây dashboard giao dịch trực tiếp, order book và danh sách thị trường",
-          "Triển khai luồng settlement và cập nhật giá/khối lượng real-time",
+          "Xây các màn giao dịch: listing, offer và matching, trạng thái escrow và settlement, retry idempotent",
+          "Order book và giá real-time qua WebSocket: reconnect có backoff, chỉ báo dữ liệu cũ, resync với server",
         ],
       },
       impact: {
@@ -648,16 +688,16 @@ export const content: PortfolioContent = {
     {
       tag: "agent",
       title: {
-        en: "Autonomous dev-workflow agents",
-        vi: "Agent tự động hóa workflow dev",
+        en: "jira-mcp — five-agent dev pipeline",
+        vi: "jira-mcp — pipeline dev 5 agent",
       },
-      stack: ["Claude API", "NestJS", "BullMQ", "Redis"],
+      stack: ["Claude API", "MCP", "Jira", "Telegram"],
       log: [
-        "[orchestrator] spawning planner agent…",
-        "[planner]      task = 'refactor checkout/* to typed hooks'",
-        "[planner]      split into 4 subtasks → reviewer queue",
-        "[coder.01]     opened PR #482 (+412 / -287)",
-        "[reviewer]     approved · ci green · merged ✓",
+        "[coordinator] ticket received · model = opus",
+        "[analyzer]    requirements unclear? ask first",
+        "[coder]       draft fix on isolated branch · model = sonnet",
+        "[tester]      run tests · halt + alert on failure",
+        "[reviewer]    review done · waiting for human approve/deny",
       ],
     },
     {
@@ -666,25 +706,12 @@ export const content: PortfolioContent = {
         en: "pgvector RAG for medical Q&A",
         vi: "pgvector RAG cho hỏi-đáp y khoa",
       },
-      stack: ["pgvector", "Laravel", "Claude"],
+      stack: ["pgvector", "Laravel", "FastAPI", "OpenAI API"],
       log: [
-        "$ embed --model voyage-3 --batch 256 docs/*.md",
-        "indexed 14,238 chunks in 11.4s",
-        "query='dosage for amoxicillin pediatric' → top-5 in 38ms",
-        "answer streamed · 1,124 tokens · latency 1.9s",
-      ],
-    },
-    {
-      tag: "perf",
-      title: {
-        en: "Lighthouse > 95 on a heavy SPA",
-        vi: "Lighthouse > 95 trên SPA nặng",
-      },
-      stack: ["Next.js", "Vite", "Sharp"],
-      log: [
-        "before  perf=62  lcp=4.1s  cls=0.21",
-        "after   perf=97  lcp=1.2s  cls=0.02",
-        "wins: route-level code split, image LQIP, font subsets",
+        "ingest   chunk ~800 chars · overlap 200 · openai embeddings",
+        "search   bm25 + vector (hnsw) → reciprocal rank fusion",
+        "guard    below threshold → \"no information available\", no model call",
+        "answer   streamed over sse · with citations",
       ],
     },
     {
@@ -708,7 +735,7 @@ export const content: PortfolioContent = {
   contact: {
     en: {
       title: "Let's talk",
-      sub: "Open to senior frontend roles, freelance and contract work. I usually reply within a day.",
+      sub: "Open to senior full-stack and AI product roles, freelance and contract work. I usually reply within a day.",
       fields: {
         name: "your name",
         email: "your email",
@@ -731,7 +758,7 @@ export const content: PortfolioContent = {
     },
     vi: {
       title: "Cùng trao đổi nhé",
-      sub: "Mở cho vị trí senior frontend, freelance và hợp đồng. Mình thường phản hồi trong vòng một ngày.",
+      sub: "Mở cho vị trí senior full-stack và sản phẩm AI, freelance và hợp đồng. Mình thường phản hồi trong vòng một ngày.",
       fields: {
         name: "tên của bạn",
         email: "email của bạn",
@@ -740,16 +767,16 @@ export const content: PortfolioContent = {
       send: "gửi tin nhắn",
       sent: "đã gửi. mình sẽ phản hồi sớm →",
       errors: {
-        rate_limited: "Gửi quá nhanh — anh đợi 1 phút rồi thử lại nhé.",
+        rate_limited: "Gửi quá nhanh — đợi 1 phút rồi thử lại nhé.",
         bad_email: "Email chưa đúng định dạng.",
         bad_message: "Nội dung quá ngắn hoặc quá dài.",
-        bad_name: "Anh nhập tên giúp em nhé.",
-        invalid_json: "Không đọc được dữ liệu — anh thử lại nhé.",
+        bad_name: "Nhập tên giúp mình với nhé.",
+        invalid_json: "Không đọc được dữ liệu — thử lại nhé.",
         server_not_configured:
-          "Server chưa cấu hình xong — anh gửi mail trực tiếp giúp em nhé.",
-        send_failed: "Không gửi được. Anh email trực tiếp giúp em nhé.",
-        network_error: "Lỗi mạng. Anh thử lại nhé.",
-        generic: "Có lỗi xảy ra. Anh thử lại nhé.",
+          "Server chưa cấu hình xong — gửi mail trực tiếp cho mình nhé.",
+        send_failed: "Không gửi được. Gửi mail trực tiếp cho mình nhé.",
+        network_error: "Lỗi mạng. Thử lại nhé.",
+        generic: "Có lỗi xảy ra. Thử lại nhé.",
       },
     },
   },
